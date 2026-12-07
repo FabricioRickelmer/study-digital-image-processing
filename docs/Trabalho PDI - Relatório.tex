@@ -64,14 +64,14 @@
 		Computação Gráfica e Processamento Digital de Imagens  \\
 		Prof. Dr. André Ribeiro de Brito
 	\end{minipage}
-	\vspace{1cm} \\ 
-	\LARGE \textbf{Avião em Movimento}
+	\vspace{0.5cm} \\ 
+	\LARGE \textbf{Processamento de Imagens do El Niño, La Ninã e Clima Neutro}
 }
 
 \author{\IEEEauthorblockN{Fabrício Rickelmer Souza Duarte }
 	\IEEEauthorblockA{Instituto de Ciências Tecnológicas, Universidade Federal de Itajubá, Itabira, Minas Gerais, Brazil}
 	\textit{d2023012884@unifei.edu.br} \\
-	\text{R.A: 2023012884}}
+	\textit{R.A: 2023012884}}
 	
 \maketitle
 
@@ -80,7 +80,7 @@
 \end{abstract}
 \renewcommand\IEEEkeywordsname{Keywords}
 \begin{IEEEkeywords}
-	Computação, gráfica, modelagem, OpenGL, avião.
+	Processamento, imagens, Niño, Ninã, temperatura, chuva, seca.
 \end{IEEEkeywords}
 
 %----------------------------------------------------
@@ -96,17 +96,32 @@ O vscode foi usado para criação do código com o openGL que é a API, respons�
 \begin{figure}[H]
 	\centering
 	
-	\caption{Demonstração da Cena do Avião}
+	\caption{Comportamento da variação térmica do El Niño e La Niña}
 	\vspace{0.2cm}
 	
-	\includegraphics[width=\linewidth]{Imagens/aviao (3).png}
+	\includegraphics[width=\linewidth]{Imagens/Comparacao.jpg}
 	
-	{\footnotesize Fonte: Autoria Própria (2026).}
+	{\footnotesize Fonte: Google Gemini (2026).}
 \end{figure}
 
 A cena utiliza modelos primitivos, para a criação dos objetos, e transformações, para realizar o movimento e mudanças do objeto, demonstrando os conceitos dados em sala.
 
+\subsection{El Niño}
+
+\subsection{La Niña}
+
 \section{Desenvolvimento}
+
+\subsection{Base de Dados}
+
+\subsection{Pré-processamento}
+
+\subsection{Segmentação}
+
+\subsection{Descritores}
+
+\subsection{Classificação}
+
 
 O desenvolvimento do projeto teve como base os exemplos dados em sala de aula pelo professor, com o carrinho se movimentando e mudando conforme as definições eram ensinadas, códigos passados via Sistema Integrado de Gestão de Atividades Acadêmicas (SIGAA) e slides dados em sala. Foi utilizada uma ferramenta Large Language Model (LLM) chamada gemini para orientação na produção do código, definições de conceitos de computação gráfica e busca por referências.
 
@@ -138,6 +153,7 @@ Ao final as principais funções criadas e utilizadas no desenvolvimento do cód
 	{\footnotesize Fonte: Autoria Própria (2026).}
 \end{figure}
 
+
 \subsection{Discussão}
 
 Houveram dificuldades para a instalação da biblioteca por não ter tido contato anteriormente e implementação de certas funções como a movimentação da câmera.
@@ -148,23 +164,27 @@ A implementação cumpriu com as exigências propostas para a conclusão do trab
 
 \begin{thebibliography}{9}
 	
-	\bibitem{redbook}
-	SHREINER, D.; SELLERS, G.; KESSENICH, J.; LICEA-KANE, B. \textbf{OpenGL Programming Guide: The Official Guide to Learning OpenGL}. 8. ed. Addison-Wesley Professional, 2013.
+	\bibitem{noaa_roni2026}
+	NATIONAL OCEANIC AND ATMOSPHERIC ADMINISTRATION (NOAA). Climate Prediction Center. 
+	\textit{Relative Oceanic Niño Index (RONI): Historical El Niño / La Niña episodes (1950–Present)}. 
+	Riverdale Park: NCEP/NWS, 2026. 
+	Disponível em: \url{https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/}. 
+	Acesso em: 1 dez. 2026.
 	
-	\bibitem{angel}
-	ANGEL, E.; SHREINER, D. \textbf{Interactive Computer Graphics: A Top-Down Approach with Shader-Based OpenGL}. 6. ed. Pearson Education, 2011.
+	\bibitem{inpe_tsm_2026}
+	INSTITUTO NACIONAL DE PESQUISAS ESPACIAIS (INPE). Centro de Previsão de Tempo e Estudos Climáticos (CPTEC). \textbf{Monitoramento Global: Anomalia da Temperatura da Superfície do Mar (TSM)}. Cachoeira Paulista, [2026]. Disponível em: \url{https://clima.cptec.inpe.br/monitoramentoglobal/pt}. Acesso em: 1 dez. 2026.
 	
-	\bibitem{opengl_ref}
-	Khronos Group. \textbf{OpenGL 2.1 Reference Pages}. 2026. Disponível em: \url{https://www.khronos.org/registry/OpenGL-Refpages/gl2.1/}. Acesso em: 29 set. 2026.
+	\bibitem{nasa_svs_4785}
+	NASA Scientific Visualization Studio, ``Sea Surface Temperature Anomalies, 2009--2018 (SVS ID 4785),'' NASA Goddard Space Flight Center. [Online]. Disponível: \url{https://svs.gsfc.nasa.gov/4785}. Acesso em: 7 dez. 2026.
 	
-	\bibitem{freeglut}
-	FreeGLUT Contributors. \textbf{The FreeGLUT Project API Documentation}. 2026. Disponível em: \url{https://freeglut.sourceforge.net/docs/api.php}. Acesso em: 29 set. 2026.
+	\bibitem{nasa_svs_4785_frames}
+	NASA Scientific Visualization Studio, ``Composite\_StrongElNino: High-Resolution Frame Set (3840x2160, 16x9, 30p) -- SVS ID 4785,'' NASA Goddard Space Flight Center. [Online]. Disponível: \url{https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004785/frames/3840x2160_16x9_30p/Composite_StrongElNino/}. Acesso em: 7 dez. 2026.
 	
-	\bibitem{trabalhocg}
-	Disciplina de Computação Gráfica e Processamento Digital de Imagens. \textbf{Trabalho Prático - OpenGL}. Material de avaliação disponibilizado via SIGAA. Universidade Federal de Itajubá (UNIFEI) - Campus Itabira. 2026.
+	\bibitem{gemini2026}
+	GOOGLE. \textit{Gemini} [Modelo de linguagem grande / Gerador de imagens]. 
+	Mountain View: Google, 2026. Disponível em: \url{https://gemini.google.com}. 
+	Acesso em: 1 dez. 2026.
 	
-	\bibitem{github_repo}
-	RICKELMER, F. \textbf{TrabalhoComputacaoGrafica}: Código-fonte do projeto de animação e modelagem 3D em OpenGL. GitHub, 2026. Disponível em: \url{https://github.com/FabricioRickelmer/TrabalhoComputacaoGrafica}. Acesso em: 29 set. 2026.
 	
 \end{thebibliography}
 \end{document}

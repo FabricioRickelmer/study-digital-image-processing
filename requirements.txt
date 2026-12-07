@@ -4,3 +4,7 @@ scikit-image
 scikit-learn
 matplotlib
 joblib
+xarray 
+netcdf4 
+requests 
+cartopy
