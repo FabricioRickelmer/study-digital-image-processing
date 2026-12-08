@@ -1,3 +1,4 @@
+# Windows e LaTeX temporarios
 desktop.ini
 *.aux
 *.bbl
@@ -8,3 +9,4 @@ desktop.ini
 *.synctex.gz
 *.gz
 texput.log
+EOF
