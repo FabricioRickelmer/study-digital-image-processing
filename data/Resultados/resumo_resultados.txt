@@ -1,0 +1,89 @@
+[Base carregada] shape=(90, 360, 640, 3), dtype=uint8
+Métricas de Filtragem (média ± desvio-padrão)
+Média 3x3              | MSE:  130.34 ±  5.34 | PSNR: 26.98 ± 0.18 dB | SSIM: 0.6203 ± 0.0063
+Non-Local Means        | MSE:  107.11 ±  5.71 | PSNR: 27.84 ± 0.23 dB | SSIM: 0.7875 ± 0.0053
+Difusão anisotrópica   | MSE:  269.63 ±  9.59 | PSNR: 23.83 ± 0.15 dB | SSIM: 0.5090 ± 0.0117
+Filtro escolhido (critério SSIM): Non-Local Means
+[Descritor HOG] Shape da matriz: (90, 29484) (tamanho do vetor: 29484)
+[HOG + SVM]
+
+Classificador: SVM
+Acurácia: 0.9259 | Precisão: 0.9394 | Revocação: 0.9259 | F1: 0.9250
+Matriz de confusão:
+[[9 0 0]
+ [0 9 0]
+ [0 2 7]]
+              precision    recall  f1-score   support
+
+     el-nino       1.00      1.00      1.00         9
+     la-nina       0.82      1.00      0.90         9
+      neutro       1.00      0.78      0.88         9
+
+    accuracy                           0.93        27
+   macro avg       0.94      0.93      0.92        27
+weighted avg       0.94      0.93      0.93        27
+
+[HOG + Naive Bayes]
+
+Classificador: Naive Bayes
+Acurácia: 0.8889 | Precisão: 0.9061 | Revocação: 0.8889 | F1: 0.8825
+Matriz de confusão:
+[[9 0 0]
+ [0 9 0]
+ [1 2 6]]
+              precision    recall  f1-score   support
+
+     el-nino       0.90      1.00      0.95         9
+     la-nina       0.82      1.00      0.90         9
+      neutro       1.00      0.67      0.80         9
+
+    accuracy                           0.89        27
+   macro avg       0.91      0.89      0.88        27
+weighted avg       0.91      0.89      0.88        27
+
+[Descritor LBP] Shape da matriz: (90, 10) (tamanho do vetor: 10)
+[LBP + SVM]
+
+Classificador: SVM
+Acurácia: 0.5556 | Precisão: 0.5306 | Revocação: 0.5556 | F1: 0.5202
+Matriz de confusão:
+[[1 7 1]
+ [2 7 0]
+ [1 1 7]]
+              precision    recall  f1-score   support
+
+     el-nino       0.25      0.11      0.15         9
+     la-nina       0.47      0.78      0.58         9
+      neutro       0.88      0.78      0.82         9
+
+    accuracy                           0.56        27
+   macro avg       0.53      0.56      0.52        27
+weighted avg       0.53      0.56      0.52        27
+
+[LBP + Naive Bayes]
+
+Classificador: Naive Bayes
+Acurácia: 0.4444 | Precisão: 0.4281 | Revocação: 0.4444 | F1: 0.4343
+Matriz de confusão:
+[[1 6 2]
+ [5 4 0]
+ [1 1 7]]
+              precision    recall  f1-score   support
+
+     el-nino       0.14      0.11      0.12         9
+     la-nina       0.36      0.44      0.40         9
+      neutro       0.78      0.78      0.78         9
+
+    accuracy                           0.44        27
+   macro avg       0.43      0.44      0.43        27
+weighted avg       0.43      0.44      0.43        27
+
+
+[Modelo salvo] 'C:\Users\fabri\Desktop\Estudos\8_Periodo\Computacao Grafica e Processamento Digital de Imagens\Trabalho PDI\models\melhor_pipeline.joblib' (HOG + SVM, filtro='Non-Local Means').
+
+Análise comparativa de ruído e filtragem (HOG + SVM)
+Original (sem ruído)                -> Acurácia: 0.8889
+Com ruído (sem filtro)              -> Acurácia: 0.6667
+Com ruído + filtro escolhido        -> Acurácia: 0.9259
+
+[Imagem nova] Coloque uma imagem fora da base em 'C:\Users\fabri\Desktop\Estudos\8_Periodo\Computacao Grafica e Processamento Digital de Imagens\Trabalho PDI\data_novas\teste_novo.png' para testar classificar_imagem().
