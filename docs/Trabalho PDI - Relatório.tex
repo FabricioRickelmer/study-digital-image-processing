@@ -19,6 +19,8 @@
 \usepackage{subfigure}
 \usepackage[a4paper, left=0.51in, right=0.51in, top=0.75in, bottom=1.69in]{geometry}
 \usepackage{listings}
+\usepackage{float}
+
 \lstset{
 	% --- Estilo da Fonte ---
 	basicstyle=\ttfamily\small,   % Fonte: monoespaçada e pequena.
@@ -76,7 +78,8 @@
 \maketitle
 
 \begin{abstract}
-	Esse artigo tem como fundamento a implementação de um algoritmo de computação gráfica de um modelo 3d de um avião em movimento, demonstrando as funções básicas do OpenGL, para o estudo da matéria de Computação Gráfica e Processamento Digital de Imagens ministrada na UNIFEI pelo professor e doutor André Ribeiro de Brito. O objeto do avião pode ser visualizado de diversas formas com o movimento da câmera, ter a movimentação acelerada e reduzida, aumentado de tamanho e ter o movimento pausado através da implementação do código.
+	No desenvolvimento do trabalho de Processamento Digital de Imagens (ECOI24), a implementação da pipeline de classificação das fases climáticas El Niño, La Niña e Neutro foi construída em Python utilizando bibliotecas científicas consolidadas. A manipulação matricial das imagens e dos vetores numéricos ficou a cargo do NumPy, enquanto o OpenCV (cv2) foi empregado na leitura, conversão de canais, recorte proporcional, redimensionamento e aplicação dos filtros de suavização e preservação de bordas. A biblioteca scikit-image forneceu as rotinas de extração dos descritores HOG e LBP, além das métricas MSE, PSNR e SSIM para avaliar a qualidade da filtragem. Já o scikit-learn apoiou a divisão estratificada dos conjuntos de treino e teste, a padronização dos atributos com o StandardScaler ajustada exclusivamente no treino e a avaliação dos classificadores SVM e Naive Bayes, com geração de métricas, matriz de confusão e gráfico de acurácia por meio do Matplotlib.
+	Para garantir a reutilização do modelo treinado sem necessidade de novo treinamento, o pacote contendo o classificador, o escalador e os parâmetros da pipeline foi salvo em disco com o Joblib. A organização do ambiente contou com ambiente virtual Python e gerenciamento de pacotes via pip, além do controle de versão e estruturação de diretórios do projeto. Como base visual de referência, foram utilizados mapas globais de anomalia de temperatura da superfície do mar provenientes da NASA Scientific Visualization Studio, enquanto a redação e a formatação do relatório técnico foram realizadas em LaTeX com apoio de ferramentas de inteligência artificial na estruturação do código e da documentação.
 \end{abstract}
 \renewcommand\IEEEkeywordsname{Keywords}
 \begin{IEEEkeywords}
@@ -87,11 +90,11 @@
 
 \section{Introdução}
 
-O trabalho tem como objetivo de colocar em prática os conceitos aprendidos em sala de aula na matéria de computação gráfica e processamento digital de imagens sobre o uso da biblioteca gráfica openGL para a criação de objetos através de código.
+O trabalho aborda a classificação automática das fases do fenômeno climático ENSO — El Niño, La Niña e condição neutra — a partir de mapas globais de anomalia de temperatura da superfície do mar obtidos da NASA Scientific Visualization Studio. Essas fases refletem variações oceano-atmosfera no Pacífico Equatorial impulsionadas pela intensidade dos ventos alísios e observadas por padrões térmicos espaciais, como o aquecimento anômalo no El Niño, o resfriamento na La Niña e a condição intermediária na fase neutra. No experimento, as imagens padronizadas foram submetidas a ruído speckle multiplicativo, filtradas para recuperação do sinal, descritas por atributos de textura e gradiente e avaliadas com classificadores de aprendizado de máquina para analisar o impacto do ruído e da filtragem na acurácia.
 
-Foi utilizado como IDE o vscode em conjunto com o openGL no sistema operacional do windows para a criação e modelagem de uma cena de um avião voando ao lado de nuvens, com possibilidade de interações com transformações geométricas e movimentação de camera, através do teclado. As interações possibilitam o movimento de câmera, mudança do foco, reset para câmera original, pausa, velocidade de movimento, tamanho e fechamento da janela da cena.
+O desemvolvimento foi em Python utilizando NumPy e OpenCV para manipulação matricial, pré-processamento e filtragem das imagens obtidas da NASA Scientific Visualization Studio. A extração dos descritores HOG e LBP e o cálculo das métricas MSE, PSNR e SSIM foram realizados com a biblioteca scikit-image, enquanto o scikit-learn e o Matplotlib apoiaram a divisão estratificada, a normalização, o treinamento e a avaliação dos classificadores SVM e Naive Bayes. Por fim, o modelo treinado foi persistido com Joblib e o relatório técnico foi redigido em LaTeX com apoio de inteligência artificial na estruturação do código e do documento.
 
-O vscode foi usado para criação do código com o openGL que é a API, responsável pelo intermédio do código com o hardware, sendo aberta e com funções matemáticas que são transcrevidas em imagens na tela.
+
 
 \begin{figure}[H]
 	\centering
@@ -104,63 +107,139 @@ O vscode foi usado para criação do código com o openGL que é a API, respons�
 	{\footnotesize Fonte: Google Gemini (2026).}
 \end{figure}
 
-A cena utiliza modelos primitivos, para a criação dos objetos, e transformações, para realizar o movimento e mudanças do objeto, demonstrando os conceitos dados em sala.
+A figura demonstra o comportamento térmico da região do Oceano Pacífico durante os eventos do El Niño e La Niña.
 
 \subsection{El Niño}
 
+Os ventos enfraquecem e param de empurrar a água quente com tanta força. Com isso, a água quente se espalha e se acumula no centro e no leste do Pacífico, alterando a formação de nuvens e chuvas (no Brasil, costuma aumentar as chuvas no Sul e deixar o Norte e o Nordeste mais secos).
+
 \subsection{La Niña}
+
+É o efeito oposto — os ventos sopram ainda mais fortes de leste para oeste, acumulando mais água quente na Ásia/Austrália e deixando a faixa central e leste do Pacífico mais fria que o normal (no Brasil, tende a provocar mais secas no Sul e aumentar as chuvas em partes do Norte e do Nordeste).
 
 \section{Desenvolvimento}
 
 \subsection{Base de Dados}
 
+A base da dados foi retirada das imagens Sea Surface Temperature Anomalies and Patterns of Global Disease de satélite do site da NASA \cite{nasa_svs_4785}, transformadas em uint8 de 3 camadas RGB e colocadas na pasta data/uint8 do projeto para serem utilizadas no processamento.
+
 \subsection{Pré-processamento}
 
-\subsection{Segmentação}
+Primeiramente é feito um recorte e padronização da resolução da imagem, depois é aplicado o ruido speckle, que se trata de um ruido multiplicativo inerente a sistemas de aquisição baseado em ondas coerentes de imagens de superfície terrestre. Depois é aplicado os filtros Média 3x3, Non-Local Means e Difusão anisotrópica em todas as imagens e são guardadas na pasta data/resultados.
 
 \subsection{Descritores}
 
+
+Nessa parte são extraídos os vetores de características HOG de dimensão fixa em escala de cinza resultando em um histograma normalizado de padrões locais binários uniformes em escala de cinza.
+
 \subsection{Classificação}
+
+As imagens são classificadas com a avaliação de combinações 
 
 
 O desenvolvimento do projeto teve como base os exemplos dados em sala de aula pelo professor, com o carrinho se movimentando e mudando conforme as definições eram ensinadas, códigos passados via Sistema Integrado de Gestão de Atividades Acadêmicas (SIGAA) e slides dados em sala. Foi utilizada uma ferramenta Large Language Model (LLM) chamada gemini para orientação na produção do código, definições de conceitos de computação gráfica e busca por referências.
 
 \subsection{Resultados}
 
-A realização do trabalho permitiu colocar em prática e aprender sobre como a computação gráfica é feita e foi possível com ela entender mais sobre modelagem e assuntos relacionados.
-
-Ao final as principais funções criadas e utilizadas no desenvolvimento do código foram init(), para configurar o estado base do OpenGL antes para poder renderizar os modelos; desenhaNuvem(), para desenhar os objetos das nuvens; desenhaCaixaTexturizada(), para colocar as textura; desenhaAviao(), para inserir o avião na cena; display(), renderiza os frames da cena; atualizaCena(), faz o movimento do avião; teclado(), realiza a modificação do comportamento conforme a tecla pressionada. 
-
 \begin{figure}[H]
 	\centering
-	
-	\caption{Movimentação de Câmera - Visão Inferior}
-	\vspace{0.2cm}
-	
-	\includegraphics[width=\linewidth]{Imagens/aviao (2).png}
-	
-	{\footnotesize Fonte: Autoria Própria (2026).}
+	\caption{Mapa global de anomalia de temperatura da superfície do mar na fase El Niño após filtragem pela média $3 \times 3$}
+	\label{fig:el_nino_media}
+	\includegraphics[width=\linewidth]{Imagens/el_nino_media_3x3.png}\\
+	{\footnotesize Fonte: Adaptado de NASA Scientific Visualization Studio (2019) e elaborado pelos autores (2026).}
 \end{figure}
 
 \begin{figure}[H]
 	\centering
-	
-	\caption{Movimentação de Câmera - Visão Superior}
-	\vspace{0.2cm}
-	
-	\includegraphics[width=\linewidth]{Imagens/aviao (1).png}
-	
-	{\footnotesize Fonte: Autoria Própria (2026).}
+	\caption{Mapa global de anomalia de temperatura da superfície do mar na fase El Niño após filtragem por Non-Local Means}
+	\label{fig:el_nino_nlm}
+	\includegraphics[width=\linewidth]{Imagens/el_nino_non_local_means.png}\\
+	{\footnotesize Fonte: Adaptado de NASA Scientific Visualization Studio (2019) e elaborado pelos autores (2026).}
 \end{figure}
+
+\begin{figure}[H]
+	\centering
+	\caption{Mapa global de anomalia de temperatura da superfície do mar na fase El Niño após filtragem por difusão anisotrópica}
+	\label{fig:el_nino_difusao}
+	\includegraphics[width=\linewidth]{Imagens/el_nino_difusao_anisotropica.png}\\
+	{\footnotesize Fonte: Adaptado de NASA Scientific Visualization Studio (2019) e elaborado pelos autores (2026).}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\caption{Mapa global de anomalia de temperatura da superfície do mar na fase La Niña após filtragem pela média $3 \times 3$}
+	\label{fig:la_nina_media}
+	\includegraphics[width=\linewidth]{Imagens/la_nina_media_3x3.png}\\
+	{\footnotesize Fonte: Adaptado de NASA Scientific Visualization Studio (2019) e elaborado pelos autores (2026).}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\caption{Mapa global de anomalia de temperatura da superfície do mar na fase La Niña após filtragem por Non-Local Means}
+	\label{fig:la_nina_nlm}
+	\includegraphics[width=\linewidth]{Imagens/la_nina_non_local_means.png}\\
+	{\footnotesize Fonte: Adaptado de NASA Scientific Visualization Studio (2019) e elaborado pelos autores (2026).}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\caption{Mapa global de anomalia de temperatura da superfície do mar na fase La Niña após filtragem por difusão anisotrópica}
+	\label{fig:la_nina_difusao}
+	\includegraphics[width=\linewidth]{Imagens/la_nina_difusao_anisotropica.png}\\
+	{\footnotesize Fonte: Adaptado de NASA Scientific Visualization Studio (2019) e elaborado pelos autores (2026).}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\caption{Mapa global de anomalia de temperatura da superfície do mar na fase neutra após filtragem pela média $3 \times 3$}
+	\label{fig:neutro_media}
+	\includegraphics[width=\linewidth]{Imagens/neutro_media_3x3.png}\\
+	{\footnotesize Fonte: Adaptado de NASA Scientific Visualization Studio (2019) e elaborado pelos autores (2026).}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\caption{Mapa global de anomalia de temperatura da superfície do mar na fase neutra após filtragem por Non-Local Means}
+	\label{fig:neutro_nlm}
+	\includegraphics[width=\linewidth]{Imagens/neutro_non_local_means.png}\\
+	{\footnotesize Fonte: Adaptado de NASA Scientific Visualization Studio (2019) e elaborado pelos autores (2026).}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\caption{Mapa global de anomalia de temperatura da superfície do mar na fase neutra após filtragem por difusão anisotrópica}
+	\label{fig:neutro_difusao}
+	\includegraphics[width=\linewidth]{Imagens/neutro_difusao_anisotropica.png}\\
+	{\footnotesize Fonte: Adaptado de NASA Scientific Visualization Studio (2019) e elaborado pelos autores (2026).}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\caption{Acurácia no conjunto de teste por combinação de descritor e classificador}
+	\label{fig:acuracia_combinacoes}
+	\includegraphics[width=\linewidth]{Imagens/acuracia_combinacoes.png}\\
+	{\footnotesize Fonte: Elaborado pelos autores com base nos resultados da pipeline (2026).}
+\end{figure}
+
+
+
+
+
 
 
 \subsection{Discussão}
 
-Houveram dificuldades para a instalação da biblioteca por não ter tido contato anteriormente e implementação de certas funções como a movimentação da câmera.
+Para encontrar os dados para serem utilizados no trabalho foi preciso procurar em diversos sites com fontes públicas para ser feito. Em sites como o NOOA \cite{noaa_roni2026} e o INPE \cite{inpe_tsm_2026}, existiam as fontes de dados e imagens públicas que podiam ser utilizadas, mas não tinha figuras o suficiente para a realização.
+
+Para o desenvolvimento do trabalho foi utilizado o gemini \cite{gemini_auxilio_2026} como auxilio em definições, explicações de conceitos e geração de imagens.  
 
 \section{Considerações Finais}
 
+O upload do trabalho foi feito no github como um repositório público \cite{study_digital_image_processing}
+
 A implementação cumpriu com as exigências propostas para a conclusão do trabalho de forma objetiva, porém com o tempo poderia ser mais elaborada e desenvolvida, com maior quantidade de modelos e movimentos com mais opções de interação.
+
+O upload do trabalho foi feito no github como um repositório público \cite{study_digital_image_processing}
 
 \begin{thebibliography}{9}
 	
@@ -180,10 +259,11 @@ A implementação cumpriu com as exigências propostas para a conclusão do trab
 	\bibitem{nasa_svs_4785_frames}
 	NASA Scientific Visualization Studio, ``Composite\_StrongElNino: High-Resolution Frame Set (3840x2160, 16x9, 30p) -- SVS ID 4785,'' NASA Goddard Space Flight Center. [Online]. Disponível: \url{https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004785/frames/3840x2160_16x9_30p/Composite_StrongElNino/}. Acesso em: 7 dez. 2026.
 	
-	\bibitem{gemini2026}
-	GOOGLE. \textit{Gemini} [Modelo de linguagem grande / Gerador de imagens]. 
-	Mountain View: Google, 2026. Disponível em: \url{https://gemini.google.com}. 
-	Acesso em: 1 dez. 2026.
+	\bibitem{study_digital_image_processing}
+	DUARTE, Fabrício Rickelmer Souza. \textbf{study-digital-image-processing}. GitHub, [s.d.]. Disponível em: \url{https://github.com/FabricioRickelmer/study-digital-image-processing}. Acesso em: 9 dez. 2026.
+	
+	\bibitem{gemini_auxilio_2026}
+	Google, ``Gemini (assistente de inteligência artificial),'' 2026. [Online]. Disponível: \url{https://gemini.google.com/}. Acesso em: 9 dez. 2026.
 	
 	
 \end{thebibliography}
